@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hoop Gear AU – Basketball sneaker drops, Homebush Sydney</title>
+<meta name="description" content="Anta, Li-Ning, 361° and Peak basketball sneakers and court gear. Ship Australia-wide or pick up in Homebush NSW.">
+<meta name="theme-color" content="#15171d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15171d; --card:#1e212a; --line:#2d313d; --text:#f3efe7; --mute:#9aa0ad;
+  --red:#e8452c; --wood:#e0b36f; --ok:#5fcf8f;
+  --head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 16px/1.45 var(--body);padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wood);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* header: a court baseline with a centre circle */
+header{position:sticky;top:0;z-index:20;background:rgba(21,23,29,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--red);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.logo{font:800 26px/1 var(--head);letter-spacing:.01em;text-decoration:none}
+.logo small{display:block;font:500 12px/1.2 var(--body);color:var(--mute);letter-spacing:0}
+.btn-size{border:1.5px solid var(--wood);color:var(--wood);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+.btn-size:active{background:var(--wood);color:#15171d}
+
+.hero{padding:22px 0 8px}
+.hero h1{font:800 clamp(38px,9vw,64px)/.95 var(--head);max-width:12em}
+.hero p{color:var(--mute);margin-top:10px;max-width:34em}
+.hero b{color:var(--text);font-weight:600}
+
+.filters{padding:14px 0 6px}
+.fgroup{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fgroup>span{flex:0 0 46px;font-size:13px;color:var(--mute)}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 2px 0;margin-right:-16px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px;white-space:nowrap;background:var(--card)}
+.pill[aria-pressed=true]{background:var(--text);color:#15171d;border-color:var(--text)}
+.count{color:var(--mute);font-size:14px;margin:6px 0 12px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.shot{position:relative;aspect-ratio:1/1;background:#262a35}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot img.ph{object-fit:contain;padding:14%;opacity:.9}
+.tags{position:absolute;left:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 16px)}
+.tag{background:#15171dd9;border-radius:5px;padding:3px 8px;font:700 14px/1.2 var(--head);letter-spacing:.02em}
+.tag.size{background:var(--wood);color:#15171d}
+.stamp{position:absolute;right:8px;bottom:8px;background:var(--red);color:#fff;border-radius:5px;padding:3px 9px;font:800 15px/1.2 var(--head)}
+.stamp.sold{background:#555b69}
+.info{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.brand{color:var(--wood);font:700 15px/1.2 var(--head);letter-spacing:.04em}
+.model{font:700 20px/1.1 var(--head)}
+.color{color:var(--mute);font-size:14px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.cond{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--mute)}
+.cond.new{color:var(--ok);border-color:#2f6a4a}
+.price{font:800 24px/1 var(--head)}
+.acts{display:grid;gap:7px;margin-top:10px}
+.act{border-radius:7px;padding:11px 8px;font-weight:700;font-size:15px;text-align:center;min-height:44px}
+.act.buy{background:var(--red);color:#fff}
+.act.pick{border:1.5px solid var(--line);background:transparent}
+.act.buy:active{background:#c93a23}.act.pick:active{border-color:var(--wood)}
+.act:disabled{opacity:.35;cursor:not-allowed}
+.id{font-size:11px;color:var(--mute);margin-top:6px}
+
+.sold-sec{margin-top:36px}
+.sold-sec h2{font:700 24px/1 var(--head);margin-bottom:4px}
+.sold-sec p{color:var(--mute);font-size:14px;margin-bottom:12px}
+.sold-sec .card{opacity:.5;filter:grayscale(1)}
+
+.empty,.err{text-align:center;padding:48px 16px;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.empty h3,.err h3{color:var(--text);font:700 24px/1.1 var(--head);margin-bottom:6px}
+.err button{margin-top:14px;background:var(--text);color:#15171d;padding:10px 18px;border-radius:7px;font-weight:700}
+.skel{height:300px;border-radius:10px;background:linear-gradient(100deg,#1e212a 30%,#272b36 50%,#1e212a 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+footer{margin-top:48px;border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mute);font-size:14px}
+footer b{color:var(--text)}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:#000b;display:none;align-items:flex-end;justify-content:center}
+.ov.open{display:flex}
+.sheet{background:var(--card);border-radius:16px 16px 0 0;width:100%;max-width:520px;max-height:90vh;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border-top:3px solid var(--red);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:600px){.ov{align-items:center}.sheet{border-radius:14px}}
+.sheet h2{font:800 28px/1 var(--head);margin-bottom:6px}
+.sheet p,.sheet li{color:var(--mute);font-size:15px}
+.sheet ul{padding-left:18px;margin:8px 0}
+.sheet strong{color:var(--text)}
+.x{float:right;font-size:26px;line-height:1;color:var(--mute);padding:0 4px;min-width:40px;min-height:40px}
+.tpl{background:#15171d;border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;font-size:15px;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.row{display:grid;gap:8px;margin-top:10px}
+.row.two{grid-template-columns:1fr 1fr}
+.cta{background:var(--red);color:#fff;border-radius:8px;padding:13px;font-weight:700;text-align:center;text-decoration:none;display:block;min-height:46px}
+.cta.alt{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.cta.ok{background:var(--ok);color:#10281b}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--wood);font:700 15px var(--head);letter-spacing:.04em;position:sticky;top:0;background:var(--card)}
+.tw{max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.note{background:#15171d;border-left:3px solid var(--wood);padding:9px 12px;margin-top:10px;border-radius:0 6px 6px 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#">HOOP GEAR AU<small>Homebush, Sydney</small></a>
+  <button class="btn-size" id="sizeBtn">Sizing info</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Hoops sneakers, dropped fresh.</h1>
+    <p>Anta, Li-Ning, 361° and Peak. <b>Ship Australia-wide</b> or <b>pick up in Homebush</b>. One pair per size, so when it's gone it's gone.</p>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <div class="fgroup"><span>Size</span><div class="pills" id="sizePills"></div></div>
+    <div class="fgroup"><span>Brand</span><div class="pills" id="brandPills"></div></div>
+  </section>
+
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+  <section class="sold-sec" id="soldSec" hidden>
+    <h2>Recently sold</h2>
+    <p>Missed these. Follow our socials to catch the next drop.</p>
+    <div class="grid" id="soldGrid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <b>Hoop Gear AU</b> · Homebush NSW. Pickup by arrangement. Pay cash or PayID on inspection.<br>
+  Prices in AUD. Shipping within Australia.
+</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ===== CONFIG: edit these ===== */
+const CSV_URL = "https://docs.google.com/spreadsheets/d/1puSPvig-sspOJmI-psA692LRJqVVySU2Xbe1XbKTDkw/export?format=csv";
+const IG_HANDLE = "hoopgearau";            // Instagram username
+const FB_MESSENGER = "hoopgearau";         // Facebook page/username for m.me link
+const FB_MARKETPLACE_URL = "https://www.facebook.com/marketplace/sydney/";  // replace with your seller profile link
+const PAYID = "pay@hoopgear.com.au";       // your PayID
+const PAYID_NAME = "Hoop Gear AU";
+const MAX_SOLD = 4;
+/* ================================ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const aud = n => isNaN(n) ? "" : new Intl.NumberFormat("en-AU",{style:"currency",currency:"AUD",maximumFractionDigits:n%1?2:0}).format(n);
+const PH = "data:image/svg+xml;utf8," + encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="#6b7283" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 128V86c0-6 6-10 12-7l22 11c6 3 12 1 15-4l10-18c3-5 10-6 15-2l38 30c8 6 20 10 34 12 6 1 10 5 10 11v13c0 5-4 9-9 9H31c-5 0-9-4-9-9z"/><path d="M22 130h156M92 82l14 10M80 98l14 10"/></g></svg>');
+
+/* Robust CSV parser: quoted fields, escaped quotes, commas and newlines inside quotes, BOM, CRLF */
+function parseCSV(text){
+  text = text.replace(/^\uFEFF/, "");
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){
+      if (c === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ","){ row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r"){
+      if (c === "\r" && text[i+1] === "\n") i++;
+      row.push(f); f = ""; rows.push(row); row = [];
+    } else f += c;
+  }
+  if (f !== "" || row.length){ row.push(f); rows.push(row); }
+  const clean = rows.filter(r => r.some(x => x.trim() !== ""));
+  if (!clean.length) return [];
+  const head = clean[0].map(h => h.trim());
+  return clean.slice(1).map(r => Object.fromEntries(head.map((h,i) => [h, (r[i] ?? "").trim()])));
+}
+
+let items = [], fSize = "All", fBrand = "All";
+/* Image URLs: Cloudinary gets resized (fast), Google Drive/Dropbox share links are converted, http upgraded to https */
+function imgUrls(u){
+  u=(u||"").trim(); if(!u) return {fast:"",orig:""};
+  let m;
+  if((m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/(?:open|uc)\?[^#]*id=([\w-]+)/))){
+    const x="https://drive.google.com/thumbnail?id="+m[1]+"&sz=w800"; return {fast:x,orig:x};
+  }
+  if(/dropbox\.com/.test(u)) u=u.replace(/[?&]dl=0/,"").replace(/www\.dropbox\.com/,"dl.dropboxusercontent.com");
+  u=u.replace(/^http:\/\//i,"https://");
+  const fast=/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(u) && !/\/upload\/[a-z]{1,2}_/.test(u)
+    ? u.replace("/image/upload/","/image/upload/f_auto,q_auto,c_limit,w_700/") : u;
+  return {fast,orig:u};
+}
+const imgFail=el=>{ if(el.dataset.orig && el.src!==el.dataset.orig){ el.src=el.dataset.orig; el.dataset.orig=""; } else { el.onerror=null; el.src=PH; el.classList.add("ph"); } };
+const sizeNum = s => parseFloat(String(s).replace(/[^\d.]/g,"")) || 0;
+const sizeLabel = s => { s = String(s).trim(); return /^us/i.test(s) ? "US " + s.replace(/^us\s*/i,"") : s ? "US " + s : ""; };
+
+function normalise(r){
+  const st = (r.Status || "").trim().toLowerCase();
+  return {
+    id:r.ID, brand:r.Brand, model:r.Model, color:r.Colorway, cat:r.Category,
+    size:sizeLabel(r.Size_US), price:parseFloat(String(r.Price_AUD).replace(/[^\d.]/g,"")),
+    cond:r.Condition, img:r.Image_URL, status:st, link:r.Payment_Link
+  };
+}
+
+const SHEET_ID = (CSV_URL.match(/\/d\/([\w-]+)/)||[])[1];
+const SOURCES = [
+  CSV_URL,
+  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv`,
+  `https://api.allorigins.win/raw?url=${encodeURIComponent(CSV_URL)}`
+];
+async function getCSV(){
+  let last = "";
+  for (const url of SOURCES){
+    try{
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
+      const res = await fetch(url, {cache:"no-store", signal:ctl.signal}); clearTimeout(t);
+      if (!res.ok){ last = "HTTP " + res.status; continue; }
+      const txt = await res.text();
+      if (/^\s*<(!doctype|html)/i.test(txt)){ last = "Sheet is not public (got a login page)"; continue; }
+      try{ localStorage.setItem("hg_csv", txt); }catch(_){}
+      return txt;
+    }catch(e){ last = e.name === "AbortError" ? "Timed out" : "Blocked or offline"; }
+  }
+  try{ const c = localStorage.getItem("hg_csv"); if (c) return c; }catch(_){}
+  throw new Error(last);
+}
+
+async function load(){
+  $("#grid").innerHTML = '<div class="skel"></div>'.repeat(4);
+  $("#count").textContent = "Loading stock…";
+  try{
+    items = parseCSV(await getCSV()).map(normalise).filter(i => i.brand || i.model);
+    buildFilters(); render();
+  }catch(e){
+    $("#count").textContent = "";
+    $("#grid").innerHTML = '<div class="err" style="grid-column:1/-1"><h3>Stock didn\'t load</h3>Check your connection and try again. If it keeps failing, DM us on Instagram.<br><small>' + esc(e.message) + '</small><br><button id="retry">Try again</button></div>';
+    $("#retry").onclick = load;
+  }
+}
+
+function buildFilters(){
+  const live = items.filter(i => i.status === "available" || i.status === "reserved");
+  const sizes = [...new Set(live.map(i => i.size).filter(Boolean))].sort((a,b) => sizeNum(a)-sizeNum(b));
+  const brands = [...new Set(items.filter(i => i.status !== "sold" || true).map(i => i.brand).filter(Boolean))]
+                 .filter(b => live.some(i => i.brand === b)).sort();
+  if (fSize !== "All" && !sizes.includes(fSize)) fSize = "All";
+  if (fBrand !== "All" && !brands.includes(fBrand)) fBrand = "All";
+  pills("#sizePills", ["All", ...sizes], fSize, v => (fSize = v), "All Sizes");
+  pills("#brandPills", ["All", ...brands], fBrand, v => (fBrand = v), "All Brands");
+}
+function pills(sel, list, cur, set, allLabel){
+  const el = $(sel);
+  el.innerHTML = list.map(v => `<button class="pill" aria-pressed="${v===cur}" data-v="${esc(v)}">${v==="All"?allLabel:esc(v)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest(".pill"); if(!b) return; set(b.dataset.v); buildFilters(); render(); };
+}
+
+function card(i, sold){
+  const reserved = i.status === "reserved";
+  const cond = esc(i.cond);
+  const isNew = /new|deadstock|^ds$/i.test(i.cond);
+  const u = imgUrls(i.img);
+  return `<article class="card">
+    <div class="shot">
+      <img src="${esc(u.fast) || PH}" data-orig="${esc(u.orig)}" alt="${esc(i.brand+" "+i.model+" "+i.color)}" loading="lazy" decoding="async" onerror="imgFail(this)" ${u.fast?"":'class="ph"'}>
+      <div class="tags">${i.size?`<span class="tag size">${esc(i.size)}</span>`:""}</div>
+      ${reserved?'<span class="stamp">Reserved</span>':sold?'<span class="stamp sold">Sold</span>':""}
+    </div>
+    <div class="info">
+      <div class="brand">${esc(i.brand)}</div>
+      <div class="model">${esc(i.model)}</div>
+      <div class="color">${esc(i.color)}</div>
+      <div class="meta">${cond?`<span class="cond ${isNew?"new":""}">${cond}</span>`:"<span></span>"}<span class="price">${aud(i.price)}</span></div>
+      ${sold?"":`<div class="acts">
+        <button class="act buy" data-a="buy" data-id="${esc(i.id)}" ${reserved?"disabled":""}>Buy &amp; Ship AU</button>
+        <button class="act pick" data-a="pick" data-id="${esc(i.id)}" ${reserved?"disabled":""}>Homebush Pickup</button>
+      </div>`}
+      <div class="id">${esc(i.id)}</div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const match = i => (fSize==="All"||i.size===fSize) && (fBrand==="All"||i.brand===fBrand);
+  const live = items.filter(i => (i.status==="available"||i.status==="reserved") && match(i))
+    .sort((a,b) => (a.status==="reserved") - (b.status==="reserved"));
+  const sold = items.filter(i => i.status==="sold" && match(i)).slice(0, MAX_SOLD);
+  $("#count").textContent = live.length ? `${live.length} ${live.length===1?"pair":"pairs"} in stock` : "";
+  $("#grid").innerHTML = live.length ? live.map(i => card(i)).join("") :
+    '<div class="empty" style="grid-column:1/-1"><h3>Nothing in that size right now</h3>Try another size or brand, or DM us. New drops land regularly.</div>';
+  $("#soldSec").hidden = !sold.length;
+  $("#soldGrid").innerHTML = sold.map(i => card(i, true)).join("");
+}
+
+/* ----- modals ----- */
+const ov = $("#ov"), sheet = $("#sheet");
+function openModal(html){ sheet.innerHTML = `<button class="x" aria-label="Close" data-close>&times;</button>` + html; ov.classList.add("open"); document.body.style.overflow="hidden"; sheet.querySelector("button")?.focus(); }
+function closeModal(){ ov.classList.remove("open"); document.body.style.overflow=""; }
+ov.addEventListener("click", e => { if (e.target === ov || e.target.closest("[data-close]")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+async function copy(text, btn){
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }
+  catch(e){
+    const t = document.createElement("textarea"); t.value = text; t.style.position="fixed"; t.style.opacity="0";
+    document.body.appendChild(t); t.select(); try{ ok = document.execCommand("copy"); }catch(_){} t.remove();
+  }
+  const old = btn.textContent;
+  btn.textContent = ok ? "Copied" : "Copy failed. Select the text above"; btn.classList.toggle("ok", ok);
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("ok"); }, 1800);
+}
+const desc = i => `${i.brand} ${i.model} ${i.color} (${i.size})`;
+
+function buyModal(i){
+  const msg = `Hey Hoop Gear AU, I'd like to buy ${i.id} - ${desc(i)} for ${aud(i.price)} shipped within Australia. How do I pay?`;
+  openModal(`<h2>Buy &amp; ship</h2>
+    <p><strong>${esc(desc(i))}</strong> · ${aud(i.price)}</p>
+    <ul><li>Pay by PayID: <strong>${esc(PAYID)}</strong> (${esc(PAYID_NAME)}).</li>
+    <li>Put <strong>${esc(i.id)}</strong> in the payment reference.</li>
+    <li>Send the message below first so we can hold the pair and confirm shipping.</li></ul>
+    <div class="tpl" id="tpl">${esc(msg)}</div>
+    <div class="row"><button class="cta" id="cp">Copy inquiry message</button>
+    <div class="row two"><a class="cta alt" target="_blank" rel="noopener" href="https://ig.me/m/${IG_HANDLE}">Instagram DM</a>
+    <a class="cta alt" target="_blank" rel="noopener" href="https://m.me/${FB_MESSENGER}">Facebook</a></div></div>`);
+  $("#cp").onclick = e => copy(msg, e.target);
+}
+function pickModal(i){
+  const msg = `Hey Hoop Gear AU, keen to grab ${i.id} - ${i.brand} ${i.model} ${i.color} (${i.size}) via Homebush pickup!`;
+  openModal(`<h2>Homebush pickup</h2>
+    <p><strong>${esc(desc(i))}</strong> · ${aud(i.price)}</p>
+    <ul><li>Local pickup in <strong>Homebush NSW</strong>. Exact spot sent once we confirm a time.</li>
+    <li>Pay <strong>cash or PayID</strong> on inspection. Try them on first.</li></ul>
+    <p>Copy this, then send it on Instagram or Facebook:</p>
+    <div class="tpl">${esc(msg)}</div>
+    <div class="row"><button class="cta" id="cp">Copy DM message</button>
+    <div class="row two"><a class="cta alt" target="_blank" rel="noopener" href="https://ig.me/m/${IG_HANDLE}">Instagram</a>
+    <a class="cta alt" target="_blank" rel="noopener" href="${esc(FB_MARKETPLACE_URL)}">Facebook Marketplace</a></div></div>`);
+  $("#cp").onclick = e => copy(msg, e.target);
+}
+
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".act"); if (!b || b.disabled) return;
+  const i = items.find(x => x.id === b.dataset.id); if (!i) return;
+  if (b.dataset.a === "buy"){
+    if (i.link && /^https?:\/\//i.test(i.link)) window.open(i.link, "_blank", "noopener");
+    else buyModal(i);
+  } else pickModal(i);
+});
+
+/* ----- sizing guide ----- */
+const SZ = [[7,40,25],[7.5,40.5,25.5],[8,41,26],[8.5,42,26.5],[9,42.5,27],[9.5,43,27.5],[10,44,28],[10.5,44.5,28.5],[11,45,29],[11.5,45.5,29.5],[12,46,30],[13,47.5,31]];
+$("#sizeBtn").onclick = () => openModal(`<h2>Sizing info</h2>
+  <p>US Men's to EU and foot length. Approximate: brands vary by model.</p>
+  <div class="tw"><table><thead><tr><th>US</th><th>EU</th><th>CM</th><th>MM</th></tr></thead><tbody>
+  ${SZ.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toFixed(1)}</td><td>${r[2]*10}</td></tr>`).join("")}
+  </tbody></table></div>
+  <div class="note"><strong>Anta:</strong> usually true to US size. Wide-footed? Check the listing or ask us before buying.</div>
+  <div class="note"><strong>Li-Ning / Way of Wade:</strong> often fit snug through the forefoot. If you're between sizes or have wider feet, go up half a size.</div>
+  <div class="note"><strong>361° &amp; Peak:</strong> generally close to true to size.</div>
+  <p style="margin-top:10px">Measure your foot heel to longest toe in cm, then match the CM column. Not sure? DM us and we'll check against the pair.</p>`);
+
+load();
+</script>
+</body>
+</html>
