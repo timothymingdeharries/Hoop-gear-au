@@ -31,7 +31,7 @@ a{color:var(--bl)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;z-index:40;background:rgba(23,23,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:12px;padding:10px 0}
-.hbar img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.hbar img{width:52px;height:52px;border-radius:12px;object-fit:cover}
 .brand{font-family:var(--geo);font-weight:800;font-size:1.15rem;letter-spacing:.02em;line-height:1.1}
 .brand span{color:var(--or)}
 .brand small{display:block;font-family:var(--body);font-weight:500;font-size:.72rem;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
@@ -134,7 +134,7 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
 
 <header>
   <div class="wrap hbar">
-    <img src="https://res.cloudinary.com/skqbrofq/image/upload/f_auto,q_auto,h_96,c_limit/v1796258625/Hoop_Gear_header_logo.jpg" alt="Hoop Gear AU logo">
+    <img src="https://res.cloudinary.com/skqbrofq/image/upload/c_crop,x_190,y_60,w_1000,h_1060/c_fill,w_156,h_156,f_auto,q_auto/v1796258625/Hoop_Gear_header_logo.jpg" alt="Hoop Gear AU logo">
     <div class="brand">HOOP GEAR <span>AU</span><small>Sydney Basketball Drops</small></div>
     <nav>
       <a href="#shop">Shop</a>
@@ -338,7 +338,7 @@ function normalise(r){
     priceLabel: isNaN(priceNum) ? (r.Price_AUD || "") :
       "$" + (Number.isInteger(priceNum) ? priceNum : priceNum.toFixed(2)),
     condition: (r.Condition || "").trim(),
-    image: (r.Image_URL || "").trim(),
+    image: ((r.Image_URL || "").trim()).replace('/image/upload/', '/image/upload/w_800,h_600,c_fill,g_auto,f_auto,q_auto/'),
     sold: status === "sold" || status === "out of stock" || status === "unavailable",
     payment: (r.Payment_Link || "").trim()
   };
