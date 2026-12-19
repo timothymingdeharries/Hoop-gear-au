@@ -176,6 +176,8 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
       <div class="frow"><span class="flabel">Size</span><span id="sizeChips"></span></div>
       <div class="frow"><span class="flabel">Brand</span><span id="brandChips"></span></div>
       <div class="frow"><span class="flabel">Price</span><span id="priceChips"></span></div>
+      <div class="frow"><span class="flabel">Sort</span><span id="sortChips"></span></div>
+      <div class="frow"><span class="flabel">Show</span><span id="availChips"></span></div>
       <div class="frow"><span class="flabel">Search</span>
         <input class="search" id="search" type="search" placeholder="Search model or colourway… e.g. Zen, Lemon, Kai" aria-label="Search stock">
       </div>
@@ -368,7 +370,7 @@ async function getCSV(){
 }
 
 let ITEMS = [];
-const state = { size:"all", brand:"all", price:"all", q:"" };
+const state = { size:"all", brand:"all", price:"all", sort:"size", avail:"all", q:"" };
 
 function titleOf(it){
   return [it.brand, it.model].filter(Boolean).join(" ") || "Basketball shoes";
@@ -441,6 +443,15 @@ function buildFilters(){
   const brands = [...new Set(ITEMS.map(i => i.brand).filter(Boolean))].sort()
     .map(b => ({value:b, label:b}));
   chipRow($("brandChips"), [{value:"all",label:"All brands"}, ...brands], "brand");
+  chipRow($("sortChips"), [
+    {value:"size",label:"Size"},
+    {value:"price-asc",label:"Price ↑"},
+    {value:"price-desc",label:"Price ↓"}
+  ], "sort");
+  chipRow($("availChips"), [
+    {value:"all",label:"All pairs"},
+    {value:"avail",label:"Only available"}
+  ], "avail");
   chipRow($("priceChips"), [
     {value:"all",label:"All prices"},
     {value:"u60",label:"Under $60"},
@@ -465,7 +476,13 @@ function visibleItems(){
       if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
     }
     return true;
-  }).sort((a,b) => (a.sold - b.sold) || ((a.sizeNum||99) - (b.sizeNum||99)));
+  }).filter(it => state.avail !== "avail" || !it.sold)
+  .sort((a,b) => {
+    if (a.sold !== b.sold) return a.sold - b.sold;
+    if (state.sort === "price-asc") return (a.price ?? 1e9) - (b.price ?? 1e9);
+    if (state.sort === "price-desc") return (b.price ?? -1) - (a.price ?? -1);
+    return ((a.sizeNum||99) - (b.sizeNum||99)) || ((a.price ?? 1e9) - (b.price ?? 1e9));
+  });
 }
 
 function render(){
