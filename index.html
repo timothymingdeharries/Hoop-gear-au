@@ -175,6 +175,7 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
     <div class="filters" id="filters" hidden>
       <div class="frow"><span class="flabel">Size</span><span id="sizeChips"></span></div>
       <div class="frow"><span class="flabel">Brand</span><span id="brandChips"></span></div>
+      <div class="frow"><span class="flabel">Price</span><span id="priceChips"></span></div>
       <div class="frow"><span class="flabel">Search</span>
         <input class="search" id="search" type="search" placeholder="Search model or colourway… e.g. Zen, Lemon, Kai" aria-label="Search stock">
       </div>
@@ -367,7 +368,7 @@ async function getCSV(){
 }
 
 let ITEMS = [];
-const state = { size:"all", brand:"all", q:"" };
+const state = { size:"all", brand:"all", price:"all", q:"" };
 
 function titleOf(it){
   return [it.brand, it.model].filter(Boolean).join(" ") || "Basketball shoes";
@@ -440,6 +441,12 @@ function buildFilters(){
   const brands = [...new Set(ITEMS.map(i => i.brand).filter(Boolean))].sort()
     .map(b => ({value:b, label:b}));
   chipRow($("brandChips"), [{value:"all",label:"All brands"}, ...brands], "brand");
+  chipRow($("priceChips"), [
+    {value:"all",label:"All prices"},
+    {value:"u60",label:"Under $60"},
+    {value:"60-80",label:"$60–$80"},
+    {value:"o80",label:"Over $80"}
+  ], "price");
 }
 
 function visibleItems(){
@@ -447,6 +454,12 @@ function visibleItems(){
   return ITEMS.filter(it => {
     if (state.size !== "all" && String(it.sizeNum) !== state.size) return false;
     if (state.brand !== "all" && it.brand !== state.brand) return false;
+    if (state.price !== "all"){
+      if (it.price == null) return false;
+      if (state.price === "u60" && !(it.price < 60)) return false;
+      if (state.price === "60-80" && !(it.price >= 60 && it.price <= 80)) return false;
+      if (state.price === "o80" && !(it.price > 80)) return false;
+    }
     if (q){
       const hay = (it.brand + " " + it.model + " " + it.colorway + " " + it.category).toLowerCase();
       if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
