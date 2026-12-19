@@ -76,8 +76,8 @@ h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:cl
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:12px}
 @media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
-.card .ph{position:relative;aspect-ratio:4/3;background:var(--card2);overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph{position:relative;aspect-ratio:4/5;background:#111;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:contain}
 .card .ph .noimg{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--mute);background:linear-gradient(140deg,#2a2a2a,#171717)}
 .card .ph .noimg b{font-family:var(--head);text-transform:uppercase;font-size:1.3rem;color:var(--text);line-height:1.05}
 .badge{position:absolute;top:10px;left:10px;font-family:var(--geo);font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
@@ -338,7 +338,7 @@ function normalise(r){
     priceLabel: isNaN(priceNum) ? (r.Price_AUD || "") :
       "$" + (Number.isInteger(priceNum) ? priceNum : priceNum.toFixed(2)),
     condition: (r.Condition || "").trim(),
-    image: ((r.Image_URL || "").trim()).replace('/image/upload/', '/image/upload/w_800,h_600,c_fill,g_auto,f_auto,q_auto/'),
+    image: ((r.Image_URL || "").trim()).replace('/image/upload/', '/image/upload/w_800,c_limit,f_auto,q_auto/'),
     sold: status === "sold" || status === "out of stock" || status === "unavailable",
     payment: (r.Payment_Link || "").trim()
   };
