@@ -83,6 +83,15 @@ h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:cl
 .badge{position:absolute;top:10px;left:10px;font-family:var(--geo);font-weight:800;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
 .badge.sold{background:#111;color:#fff;border:1px solid rgba(255,255,255,.4)}
 .badge.avail{background:var(--ok);color:#06280f}
+.vidbadge{position:absolute;right:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(17,17,17,.82);color:#fff;font-size:1rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 0 3px}
+.vidbadge:hover,.vidbadge:focus-visible{background:var(--or);outline:2px solid #fff;outline-offset:2px}
+.lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.88)}
+.lightbox[hidden]{display:none}
+.lightbox .lb-box{position:relative;width:min(480px,100%);max-height:92vh}
+.lightbox video{width:100%;max-height:92vh;background:#000;border-radius:14px;display:block}
+.lightbox .lb-close{position:absolute;top:-14px;right:-6px;z-index:1;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:#171717;color:#fff;font-size:1.15rem;cursor:pointer;line-height:1}
+.lightbox .lb-close:hover,.lightbox .lb-close:focus-visible{background:var(--or);outline:2px solid #fff;outline-offset:2px}
+.lightbox .lb-title{color:#fff;font-family:var(--geo);font-weight:700;margin:0 0 10px;padding-right:44px}
 .card.sold .ph img{filter:grayscale(.85);opacity:.55}
 .card .bd{padding:15px 16px 17px;display:flex;flex-direction:column;gap:5px;flex:1}
 .card .brandline{font-family:var(--geo);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bl)}
@@ -201,6 +210,13 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
     </div>
 
     <div class="grid" id="grid"></div>
+    <div class="lightbox" id="videoLightbox" hidden role="dialog" aria-modal="true" aria-labelledby="videoLightboxTitle">
+      <div class="lb-box">
+        <p class="lb-title" id="videoLightboxTitle"></p>
+        <button class="lb-close" id="videoLightboxClose" type="button" aria-label="Close video">✕</button>
+        <video id="videoLightboxPlayer" controls autoplay playsinline preload="none"></video>
+      </div>
+    </div>
   </section>
 
   <section id="how">
@@ -283,8 +299,10 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
    Edit the Sheet (add a row / change price / mark Sold) and this
    page updates itself on next load. Columns expected:
    ID, Brand, Model, Colorway, Category, Size_US, Price_AUD,
-   Condition, Image_URL, Status, Payment_Link
+   Condition, Image_URL, Status, Payment_Link, Video_URL
    Image_URL may be a Cloudinary URL or a relative assets/ path.
+   Video_URL is optional: a Cloudinary MP4 URL shows a play badge
+   on the card; blank/missing means no badge and nothing loads.
    ============================================================ */
 const CSV_URL = "https://docs.google.com/spreadsheets/d/1puSPvig-sspOJmI-psA692LRJqVVySU2Xbe1XbKTDkw/export?format=csv";
 const SHEET_ID = (CSV_URL.match(/\/d\/([\w-]+)/) || [])[1];
@@ -343,7 +361,8 @@ function normalise(r){
     condition: (r.Condition || "").trim(),
     image: ((r.Image_URL || "").trim()).replace('/image/upload/', '/image/upload/w_800,c_limit,f_auto,q_auto/'),
     sold: status === "sold" || status === "out of stock" || status === "unavailable",
-    payment: (r.Payment_Link || "").trim()
+    payment: (r.Payment_Link || "").trim(),
+    video: /^https:\/\//i.test((r.Video_URL || "").trim()) ? (r.Video_URL || "").trim() : ""
   };
 }
 
@@ -396,6 +415,9 @@ function cardHTML(it){
   const badge = it.sold
     ? '<span class="badge sold">Sold</span>'
     : '<span class="badge avail">Available</span>';
+  const vidBadge = it.video
+    ? '<button type="button" class="vidbadge" data-video="' + esc(it.id) + '" aria-label="Play video of ' + esc(title) + '" aria-haspopup="dialog">▶</button>'
+    : "";
   const pills = [
     it.sizeLabel ? '<span class="pill size">' + esc(it.sizeLabel) + '</span>' : "",
     it.condition ? '<span class="pill">' + esc(it.condition) + '</span>' : "",
@@ -412,7 +434,7 @@ function cardHTML(it){
     actions = '<a class="btn btn-ghost" href="' + IG_URL + '" target="_blank" rel="noopener">Ask about similar pairs</a>';
   }
   return '<article class="card' + (it.sold ? " sold" : "") + '">' +
-    '<div class="ph">' + img + badge + '</div>' +
+    '<div class="ph">' + img + badge + vidBadge + '</div>' +
     '<div class="bd">' +
       (it.brand ? '<div class="brandline">' + esc(it.brand) + '</div>' : "") +
       '<h3>' + esc(it.model || title) + '</h3>' +
@@ -498,6 +520,12 @@ function render(){
   document.querySelectorAll("img[data-noimg]").forEach(im => {
     im.onerror = () => { im.outerHTML = noImgHTML(im.getAttribute("data-noimg")); };
   });
+  document.querySelectorAll("[data-video]").forEach(btn => {
+    btn.onclick = () => {
+      const it = ITEMS.find(x => x.id === btn.getAttribute("data-video"));
+      if (it && it.video) openVideo(it, btn);
+    };
+  });
   document.querySelectorAll("[data-copy]").forEach(btn => {
     btn.onclick = async () => {
       const it = ITEMS.find(x => x.id === btn.getAttribute("data-copy"));
@@ -518,6 +546,33 @@ function render(){
     };
   });
 }
+
+let lastVideoTrigger = null;
+function openVideo(it, trigger){
+  const lb = $("videoLightbox"), player = $("videoLightboxPlayer");
+  lastVideoTrigger = trigger || null;
+  $("videoLightboxTitle").textContent = titleOf(it) + (it.colorway ? " — " + it.colorway : "");
+  player.src = it.video;
+  lb.hidden = false;
+  document.body.style.overflow = "hidden";
+  const playPromise = player.play();
+  if (playPromise && playPromise.catch) playPromise.catch(() => {});
+  $("videoLightboxClose").focus();
+}
+function closeVideo(){
+  const lb = $("videoLightbox"), player = $("videoLightboxPlayer");
+  if (lb.hidden) return;
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  lb.hidden = true;
+  document.body.style.overflow = "";
+  if (lastVideoTrigger) lastVideoTrigger.focus();
+  lastVideoTrigger = null;
+}
+$("videoLightboxClose").addEventListener("click", closeVideo);
+$("videoLightbox").addEventListener("click", e => { if (e.target === e.currentTarget) closeVideo(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
 
 (async function init(){
   try{
