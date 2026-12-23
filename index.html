@@ -125,6 +125,29 @@ h2{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:cl
 .why{background:linear-gradient(140deg,rgba(255,107,0,.13),rgba(0,191,255,.08));border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-bottom:14px}
 .why p{color:#e6e0d4;max-width:760px}
 .why p+p{margin-top:10px}
+section[id]{scroll-margin-top:84px}
+.nba-strip{display:block;text-decoration:none;color:var(--text);border-top:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(255,107,0,.16),rgba(0,191,255,.12))}
+.nba-strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-top:15px;padding-bottom:15px}
+.nba-strip strong{font-family:var(--head);font-weight:800;text-transform:uppercase;font-size:1.35rem;line-height:1.05}
+.nba-strip strong span{color:var(--or)}
+.nba-strip .names{font-family:var(--geo);font-weight:600;color:#d8d2c8}
+.nba-strip .go{margin-left:auto;font-family:var(--geo);font-weight:700;color:var(--bl);white-space:nowrap}
+.nba-strip:hover .go,.nba-strip:focus-visible .go{color:var(--or)}
+.nba-strip:focus-visible{outline:2px solid var(--bl);outline-offset:-2px}
+.nba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px;margin-bottom:14px}
+.nba-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.nba-card .nba-ph{aspect-ratio:4/3;background:#111;overflow:hidden}
+.nba-card .nba-ph img{width:100%;height:100%;object-fit:contain}
+.nba-card .nba-ph[hidden]{display:none}
+.nba-card .nba-bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nba-card .nba-brand{font-family:var(--geo);font-weight:800;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bl)}
+.nba-card h3{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:1.5rem;line-height:1.02}
+.nba-card p{color:var(--mute);font-size:.94rem}
+.nba-card .nba-stock{color:#d8d2c8;font-size:.86rem}
+.nba-card .btn{margin-top:auto;width:100%}
+.nba-card .btn[disabled]{opacity:.45;cursor:not-allowed}
+.nba-note{color:var(--mute);font-size:.84rem;max-width:820px}
 footer{margin-top:52px;border-top:1px solid var(--line);background:var(--bg2);padding:34px 0 110px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
 footer .flinks{display:flex;flex-direction:column;gap:7px;margin-left:auto}
@@ -147,6 +170,7 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
     <div class="brand">HOOP GEAR <span>AU</span><small>Sydney Basketball Drops</small></div>
     <nav>
       <a href="#shop">Shop</a>
+      <a href="#nba-brands">NBA brands</a>
       <a href="#how">How to order</a>
       <a href="#sizing">Sizing</a>
       <a class="btn btn-or btn-sm" href="https://www.instagram.com/hoopgear.au/" target="_blank" rel="noopener">DM to order</a>
@@ -164,6 +188,14 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
   </div>
   <div class="brands"><b>361°</b> · <b>Li-Ning</b> · <b>PEAK</b> · <b>Anta</b> · <b>Qiaodan</b> · <b>Xtep</b></div>
 </div>
+
+<a class="nba-strip" href="#nba-brands" aria-label="Chinese brands worn in the NBA — see the players and shop by brand">
+  <span class="wrap">
+    <strong>Worn in the NBA. <span>Priced for Sydney.</span></strong>
+    <span class="names">Curry · Kyrie · Jokić · Butler · Klay</span>
+    <span class="go">See the brands ↓</span>
+  </span>
+</a>
 
 <div class="trust">
   <div class="wrap">
@@ -217,6 +249,64 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
         <video id="videoLightboxPlayer" controls autoplay playsinline preload="none"></video>
       </div>
     </div>
+  </section>
+
+  <section id="nba-brands" aria-labelledby="nba-brands-heading">
+    <h2 id="nba-brands-heading">Chinese brands, worn in the NBA</h2>
+    <p class="sub">These aren't obscure labels — current NBA stars headline signature lines for the same Chinese brands on our shelf. Tap a brand to filter the live stock above. <span>Updated Dec 2026.</span></p>
+    <div class="nba-grid">
+      <article class="nba-card" data-nba-brand="lining">
+        <div class="nba-ph" hidden><img data-nba-img alt="" loading="lazy"></div>
+        <div class="nba-bd">
+          <div class="nba-brand">Li-Ning</div>
+          <h3>Stephen Curry<br>Jimmy Butler</h3>
+          <p>Curry Brand now sits with Li-Ning, alongside Butler's JB signature line.</p>
+          <p class="nba-stock" data-nba-stock></p>
+          <button type="button" class="btn btn-or" data-shop-brand="lining">Shop Li-Ning</button>
+        </div>
+      </article>
+      <article class="nba-card" data-nba-brand="anta">
+        <div class="nba-ph" hidden><img data-nba-img alt="" loading="lazy"></div>
+        <div class="nba-bd">
+          <div class="nba-brand">ANTA</div>
+          <h3>Kyrie Irving<br>Klay Thompson</h3>
+          <p>Kyrie's KAI line and Klay's long-running KT signature series.</p>
+          <p class="nba-stock" data-nba-stock></p>
+          <button type="button" class="btn btn-or" data-shop-brand="anta">Shop ANTA</button>
+        </div>
+      </article>
+      <article class="nba-card" data-nba-brand="361">
+        <div class="nba-ph" hidden><img data-nba-img alt="" loading="lazy"></div>
+        <div class="nba-bd">
+          <div class="nba-brand">361°</div>
+          <h3>Nikola Jokić<br>Aaron Gordon</h3>
+          <p>Jokić's Joker line and Gordon's AG signature series headline 361°.</p>
+          <p class="nba-stock" data-nba-stock></p>
+          <button type="button" class="btn btn-or" data-shop-brand="361">Shop 361°</button>
+        </div>
+      </article>
+      <article class="nba-card" data-nba-brand="peak">
+        <div class="nba-ph" hidden><img data-nba-img alt="" loading="lazy"></div>
+        <div class="nba-bd">
+          <div class="nba-brand">PEAK</div>
+          <h3>Andrew Wiggins<br>Malik Monk</h3>
+          <p>Wiggins' AW signature line, with Monk signed to PEAK on a multi-year deal.</p>
+          <p class="nba-stock" data-nba-stock></p>
+          <button type="button" class="btn btn-or" data-shop-brand="peak">Shop PEAK</button>
+        </div>
+      </article>
+      <article class="nba-card" data-nba-brand="qiaodan">
+        <div class="nba-ph" hidden><img data-nba-img alt="" loading="lazy"></div>
+        <div class="nba-bd">
+          <div class="nba-brand">Qiaodan</div>
+          <h3>Keldon Johnson</h3>
+          <p>Johnson's Fengci Rise signature series leads Qiaodan's basketball line.</p>
+          <p class="nba-stock" data-nba-stock></p>
+          <button type="button" class="btn btn-or" data-shop-brand="qiaodan">Shop Qiaodan</button>
+        </div>
+      </article>
+    </div>
+    <p class="nba-note">Player deals checked Dec 2026; line-ups change, so we'll refresh this section as deals move. Photos show pairs from our own current stock, not the players' signature models. Hoop Gear AU is an independent retailer and is not affiliated with or endorsed by the NBA, any player, or any brand named here.</p>
   </section>
 
   <section id="how">
@@ -278,6 +368,7 @@ footer .fine{width:100%;color:var(--mute);font-size:.84rem}
     <div class="flinks">
       <a href="https://www.instagram.com/hoopgear.au/" target="_blank" rel="noopener">Instagram — @hoopgear.au</a>
       <a href="#shop">Current stock</a>
+      <a href="#nba-brands">Chinese brands in the NBA</a>
       <a href="#how">How to order</a>
       <a href="#sizing">Sizing guide</a>
     </div>
@@ -391,6 +482,14 @@ async function getCSV(){
 let ITEMS = [];
 const state = { size:"all", brand:"all", price:"all", sort:"size", avail:"all", q:"" };
 
+/* Brand names arrive from the Sheet in variants (Li Ning / Li-Ning,
+   361 / 361°, Peak / PEAK, Anta / ANTA) — compare on a normalised key
+   so filters and the NBA brand cards always match the same pairs. */
+const BRAND_LABELS = { lining:"Li-Ning", anta:"ANTA", "361":"361°", peak:"PEAK", qiaodan:"Qiaodan", xtep:"Xtep" };
+function brandKey(name){
+  return String(name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
 function titleOf(it){
   return [it.brand, it.model].filter(Boolean).join(" ") || "Basketball shoes";
 }
@@ -450,7 +549,11 @@ function chipRow(el, values, key){
   el.innerHTML = "";
   values.forEach(v => {
     const b = document.createElement("button");
-    b.className = "chip" + (state[key] === v.value ? " on" : "");
+    const isOn = key === "brand"
+      ? brandKey(state.brand) === brandKey(v.value)
+      : state[key] === v.value;
+    b.className = "chip" + (isOn ? " on" : "");
+    b.setAttribute("aria-pressed", isOn ? "true" : "false");
     b.textContent = v.label;
     b.onclick = () => { state[key] = v.value; render(); };
     el.appendChild(b);
@@ -462,8 +565,14 @@ function buildFilters(){
     .sort((a,b) => a - b)
     .map(n => ({value:String(n), label:"US " + n}));
   chipRow($("sizeChips"), [{value:"all",label:"All sizes"}, ...sizes], "size");
-  const brands = [...new Set(ITEMS.map(i => i.brand).filter(Boolean))].sort()
-    .map(b => ({value:b, label:b}));
+  const brandByKey = new Map();
+  ITEMS.forEach(i => {
+    const k = brandKey(i.brand);
+    if (k && !brandByKey.has(k)) brandByKey.set(k, i.brand);
+  });
+  const brands = [...brandByKey.entries()]
+    .map(([k, original]) => ({value:k, label:BRAND_LABELS[k] || original}))
+    .sort((a,b) => a.label.localeCompare(b.label));
   chipRow($("brandChips"), [{value:"all",label:"All brands"}, ...brands], "brand");
   chipRow($("sortChips"), [
     {value:"size",label:"Size"},
@@ -486,7 +595,7 @@ function visibleItems(){
   const q = state.q.trim().toLowerCase();
   return ITEMS.filter(it => {
     if (state.size !== "all" && String(it.sizeNum) !== state.size) return false;
-    if (state.brand !== "all" && it.brand !== state.brand) return false;
+    if (state.brand !== "all" && brandKey(it.brand) !== brandKey(state.brand)) return false;
     if (state.price !== "all"){
       if (it.price == null) return false;
       if (state.price === "u60" && !(it.price < 60)) return false;
@@ -547,6 +656,57 @@ function render(){
   });
 }
 
+/* NBA brand cards: photo + stock line come from the live Sheet data —
+   a representative available pair per brand, falling back gracefully
+   to text-only if a brand has no photo or no pairs right now. */
+function populateNbaCards(){
+  document.querySelectorAll("[data-nba-brand]").forEach(card => {
+    const key = card.getAttribute("data-nba-brand");
+    const label = BRAND_LABELS[key] || key;
+    const matching = ITEMS.filter(i => brandKey(i.brand) === key);
+    const available = matching.filter(i => !i.sold);
+    const rep = available.find(i => i.image) || matching.find(i => i.image);
+    const ph = card.querySelector(".nba-ph");
+    const img = card.querySelector("[data-nba-img]");
+    const stock = card.querySelector("[data-nba-stock]");
+    const btn = card.querySelector("[data-shop-brand]");
+    if (rep && ph && img){
+      img.onerror = () => { ph.hidden = true; };
+      img.src = rep.image;
+      img.alt = titleOf(rep) + (rep.colorway ? " " + rep.colorway : "") +
+        " — from Hoop Gear AU stock";
+      ph.hidden = false;
+    } else if (ph){
+      ph.hidden = true;
+    }
+    if (stock){
+      stock.textContent = available.length
+        ? available.length + " " + label + " pair" + (available.length === 1 ? "" : "s") +
+          " available now" + (rep && !rep.sold ? " — pictured: " + titleOf(rep) : "")
+        : matching.length
+          ? "No " + label + " pairs available right now — check back after the next drop."
+          : "No " + label + " pairs in stock right now.";
+    }
+    if (btn) btn.disabled = matching.length === 0;
+  });
+}
+function shopBrand(key){
+  const matching = ITEMS.filter(i => brandKey(i.brand) === key);
+  state.brand = key;
+  state.size = "all";
+  state.price = "all";
+  state.q = "";
+  const search = $("search");
+  if (search) search.value = "";
+  state.avail = matching.some(i => !i.sold) ? "avail" : "all";
+  if (ITEMS.length) render();
+  const shop = $("shop");
+  if (shop) shop.scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.querySelectorAll("[data-shop-brand]").forEach(btn => {
+  btn.addEventListener("click", () => shopBrand(btn.getAttribute("data-shop-brand")));
+});
+
 let lastVideoTrigger = null;
 function openVideo(it, trigger){
   const lb = $("videoLightbox"), player = $("videoLightboxPlayer");
@@ -582,9 +742,13 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo()
     $("loading").hidden = true;
     $("filters").hidden = false;
     render();
+    populateNbaCards();
   }catch(e){
     $("loading").hidden = true;
     $("errorState").hidden = false;
+    document.querySelectorAll("[data-nba-stock]").forEach(el => {
+      el.textContent = "Live stock couldn't load — DM us to check what's on the shelf.";
+    });
   }
   $("search").addEventListener("input", e => { state.q = e.target.value; render(); });
 })();
